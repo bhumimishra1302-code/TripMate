@@ -41,6 +41,9 @@ The website was created using carefully designed prompts provided to an AI websi
 ### Generated Itinerary
 ![Itinerary](itinerary.png)
 
+## 🌐 Live Website
+Explore TripMate here: [TripMate – AI-Powered Smart Travel Planner](https://tripmate-plan-ease.base44.app)
+
 ## 📄 Project Prompt
 The complete prompt used to generate this website is available in `Tripmate_prompt.txt`.
 
