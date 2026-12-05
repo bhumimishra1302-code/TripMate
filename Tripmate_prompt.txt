@@ -1,0 +1,845 @@
+# PROJECT: TRIPMATE – AI-POWERED SMART TRAVEL PLANNER
+
+Act as a senior full-stack developer, professional UI/UX designer, AI product architect, travel technology expert, and financial calculation specialist.
+
+Your task is to design and build a complete, professional, fully responsive AI-powered travel planning website named **TripMate**.
+
+Build an actual working website, not just a visual prototype or design mockup.
+
+The website must look and function like a real-world premium travel technology startup, not a basic college project.
+
+Prioritize realistic budget calculations, destination-specific pricing, intelligent itinerary generation, maximum sightseeing coverage, and a smooth user experience.
+
+---
+
+# 1. DESIGN IDENTITY AND VISUAL EXPERIENCE
+
+Create a premium, elegant, modern travel website.
+
+Design preferences:
+
+- Primary colors: Deep navy blue, white, and sophisticated sky blue.
+- Accent color: Soft golden beige.
+- Typography: Elegant headings paired with clean, modern body fonts.
+- High-quality travel and destination photography.
+- Spacious layouts with balanced white space.
+- Elegant cards, subtle shadows, smooth transitions, and rounded corners.
+- Tasteful animations and interactive hover effects.
+- Consistent styling throughout the application.
+
+The website should feel luxurious, trustworthy, modern, and easy to navigate.
+
+Avoid excessive gradients, unnecessary decorations, cluttered layouts, and oversized elements.
+
+# 2. HOMEPAGE
+
+Create a professional homepage with:
+
+- TripMate logo and navigation bar.
+- Home, Explore, Plan a Trip, My Trips, and About sections.
+- Login and Sign Up options.
+- Immersive travel background.
+- Main heading: "Your Journey, Your Way."
+- Subtitle: "Discover destinations, plan smarter, and create unforgettable travel experiences."
+- Prominent "Plan My Trip" call-to-action.
+- Popular destination cards.
+- Why Choose TripMate section.
+- How It Works section.
+- Testimonials.
+- Professional footer with contact and social links.
+
+Every navigation link and button must perform its intended action.
+
+# 3. USER AUTHENTICATION
+
+Implement:
+
+- User registration.
+- User login.
+- Logout.
+- Guest access.
+- User profile.
+- Protected personal dashboard.
+
+Users should be able to explore and plan trips without registering.
+
+Registered users should be able to save and manage their travel plans.
+
+Use a suitable free authentication solution such as Supabase Auth.
+
+Never expose passwords in browser storage or frontend code.
+
+# 4. SMART TRAVEL PLANNING FORM
+
+Create an attractive, well-organized travel planning form.
+
+Collect:
+
+- Destination city or country.
+- Starting location.
+- Departure date.
+- Return date.
+- Number of travellers.
+- Total available budget in INR.
+- Travel interests:
+  - Adventure
+  - Relaxation
+  - Sightseeing
+  - Shopping
+  - Nature
+  - History and culture
+- Accommodation preference:
+  - Budget
+  - Standard
+  - Luxury
+- Transportation preference:
+  - Flight
+  - Train
+  - Bus
+  - Private car
+- Food preferences.
+
+Include proper validation, helpful placeholders, date restrictions, and clear error messages.
+
+Calculate trip duration and accommodation nights automatically from the selected dates.
+
+## Smart Location Autocomplete
+
+Implement intelligent location suggestions for both starting location and destination.
+
+When a user starts typing a location, display matching suggestions automatically.
+
+Example:
+
+User types "Vad".
+
+Suggestions:
+- Vadodara, Gujarat, India.
+- Vadnagar, Gujarat, India.
+- Vadsar, Gujarat, India.
+
+Requirements:
+
+- Display suggestions while typing.
+- Support Indian and international locations.
+- Support cities, states, countries, and tourist destinations.
+- Display the state or country alongside the location name.
+- Allow selection using mouse and keyboard.
+- Avoid duplicate results.
+- Display a useful message when no matching location is found.
+
+Use a reliable free geocoding service such as the OpenStreetMap ecosystem.
+
+Implement debouncing, loading indicators, error handling, and reasonable API request limits.
+
+Do not rely on a small hardcoded list of cities.
+
+When a destination is selected, retain its geographical coordinates or unique location identifier for distance and pricing calculations.
+
+# 5. INTELLIGENT MINIMUM BUDGET CALCULATOR
+
+This is one of the most important features of TripMate.
+
+The website must calculate a realistic minimum trip budget before generating an itinerary.
+
+Do not allow users to enter an unrealistically low budget and then generate a fake itinerary to match it.
+
+## Factors affecting the minimum budget
+
+Consider:
+
+- Starting location.
+- Destination.
+- Distance between locations.
+- Number of travellers.
+- Number of days.
+- Number of accommodation nights.
+- Transportation preference.
+- Accommodation preference.
+- Destination-specific food prices.
+- Local transportation costs.
+- Attraction entry fees.
+- Travel season.
+- International visa requirements.
+- Necessary taxes and additional expenses.
+
+## Strict budget validation
+
+Follow this mandatory rule:
+
+USER'S AVAILABLE BUDGET MUST BE GREATER THAN OR EQUAL TO THE ESTIMATED MINIMUM BUDGET.
+
+Examples:
+
+- Estimated minimum: ₹60,000.
+- User budget: ₹80,000 → Accept.
+- User budget: ₹60,000 → Accept.
+- User budget: ₹40,000 → Reject.
+
+If the entered budget is below the minimum:
+
+1. Display a clear insufficient-budget warning.
+2. Show the estimated minimum cost.
+3. Show the user's available budget.
+4. Calculate the additional amount required.
+5. Prevent itinerary generation until the user increases the budget.
+
+Example:
+
+"Your selected budget is insufficient for this trip. The estimated minimum cost is ₹60,000, whereas your available budget is ₹40,000. You need an additional ₹20,000 to make this trip realistically possible."
+
+Never silently increase the user's budget.
+
+## Three separate budget values
+
+Display:
+
+1. Minimum estimated budget.
+2. Recommended comfortable budget.
+3. User's available budget.
+
+These must be calculated and displayed separately.
+
+If the user's budget is higher than the minimum, use it intelligently to offer better choices without unnecessarily spending the entire amount.
+
+## Avoid unnecessarily expensive estimates
+
+The minimum budget should represent the lowest reasonably achievable cost.
+
+For budget preferences, prioritize:
+
+- Economical accommodation.
+- Affordable local restaurants.
+- Public transportation.
+- Free and low-cost attractions.
+- Economical travel options.
+
+Do not automatically recommend luxury hotels, expensive restaurants, or premium activities.
+
+However, do not compromise safety, mandatory expenses, or realistic accommodation requirements just to produce a lower estimate.
+
+# 6. DESTINATION-SPECIFIC DYNAMIC PRICING ENGINE
+
+Do not use identical fixed expense values for different destinations.
+
+For example:
+
+Trip A: Vadodara → Jaipur.
+
+Trip B: Vadodara → Kutch.
+
+Even if both trips have the same number of travellers, number of days, and available budget, their transportation, accommodation, food, and activity costs must be calculated independently.
+
+The destination must directly influence the estimated expenses.
+
+## A. Transportation expenses
+
+Transportation is a critical part of the budget calculation.
+
+Changing the transportation preference MUST trigger a fresh calculation.
+
+A bus journey, train journey, flight, and private car journey between the same locations must not automatically display identical transportation expenses.
+
+Implement separate calculation logic for all four modes.
+
+### Bus transportation
+
+Calculate:
+
+- Starting location and destination.
+- Available bus routes.
+- Approximate road distance.
+- Bus fare per traveller.
+- Number of travellers.
+- Return journey fare.
+- Additional applicable charges.
+
+Formula:
+
+Total Bus Cost = One-way Bus Fare × Number of Travellers + Return Bus Fare × Number of Travellers.
+
+Use actual available fares where possible. Otherwise, use clearly labelled estimates.
+
+### Train transportation
+
+Calculate:
+
+- Available railway routes.
+- Train fares.
+- Selected travel class where applicable.
+- Number of travellers.
+- Return journey fares.
+
+Formula:
+
+Total Train Cost = One-way Train Fare × Number of Travellers + Return Train Fare × Number of Travellers.
+
+Do not reuse bus fares or generic transportation values.
+
+### Flight transportation
+
+Calculate:
+
+- Departure airport.
+- Arrival airport.
+- Available flight routes.
+- Approximate one-way airfare.
+- Return airfare.
+- Number of travellers.
+- Airport transfers.
+- Applicable baggage or additional charges.
+
+Formula:
+
+Total Flight Cost = (One-way Airfare + Return Airfare) × Number of Travellers + Airport Transfers.
+
+Flight prices must be based on route, dates, and passenger count wherever reliable pricing data is available.
+
+### Private car transportation
+
+Calculate:
+
+- Total road distance.
+- Return journey distance.
+- Vehicle mileage.
+- Fuel price per litre.
+- Fuel required.
+- Toll charges.
+- Parking charges.
+- Driver expenses where applicable.
+- Other necessary road expenses.
+
+Formula:
+
+Fuel Required = Total Round-trip Distance ÷ Vehicle Mileage.
+
+Fuel Cost = Fuel Required × Fuel Price Per Litre.
+
+Total Private Car Cost = Fuel Cost + Toll Charges + Parking + Applicable Driver Expenses.
+
+If the user has not specified a vehicle, use a reasonable default mileage and clearly disclose the assumption.
+
+Allow the user to distinguish between:
+
+- Own car.
+- Hired car.
+
+For a hired car, calculate applicable rental charges, driver charges, fuel, tolls, and parking according to the selected rental arrangement.
+
+Do not calculate private car expenses using public transport fares.
+
+## B. Separate intercity and local transportation
+
+Keep these expenses separate.
+
+Intercity transportation includes travel from the starting location to the destination and the return journey.
+
+Local transportation includes:
+
+- Buses.
+- Metro.
+- Autos.
+- Taxis.
+- Rental vehicles.
+- Travel between tourist attractions.
+
+Do not count the same transportation expense twice.
+
+## C. Accommodation
+
+Calculate accommodation using:
+
+- Destination-specific hotel or hostel prices.
+- Budget, standard, or luxury category.
+- Number of travellers.
+- Number of rooms required.
+- Room occupancy.
+- Number of nights.
+- Seasonal pricing.
+
+Formula:
+
+Accommodation Cost = Number of Rooms × Price Per Room Per Night × Number of Nights.
+
+Do not assume that an unlimited number of travellers can share one room.
+
+## D. Food
+
+Calculate food expenses using local destination-specific prices.
+
+Consider:
+
+- Average meal prices.
+- Number of meals per day.
+- Number of travellers.
+- Trip duration.
+- Food preferences.
+
+Formula:
+
+Food Cost = Average Daily Food Cost Per Person × Number of Travellers × Number of Days.
+
+Do not use identical food costs for destinations with different local price levels.
+
+## E. Activities and sightseeing
+
+Calculate:
+
+- Attraction entry fees.
+- Museum tickets.
+- Adventure activity charges.
+- Guided tours.
+- Cultural experiences.
+- Other destination-specific activity expenses.
+
+Use actual published entry fees wherever possible.
+
+Free attractions must have zero entry fees.
+
+## F. Miscellaneous expenses
+
+Consider:
+
+- Parking.
+- Permits.
+- Taxes.
+- Necessary additional expenses.
+- Reasonable contingency.
+
+## Destination-specific pricing requirements
+
+Use reliable pricing sources and structured destination cost data.
+
+When live pricing information is available, use it appropriately.
+
+When live pricing is unavailable, use realistic destination-specific estimates and clearly label them as estimates.
+
+Never pretend estimated values are live booking prices.
+
+Do not use one generic expense template for every destination.
+
+# 7. DYNAMIC BUDGET RECALCULATION
+
+The budget engine must automatically recalculate when any important trip input changes.
+
+Recalculate when the user changes:
+
+- Starting location.
+- Destination.
+- Transportation preference.
+- Number of travellers.
+- Number of days.
+- Number of accommodation nights.
+- Accommodation preference.
+- Food preference.
+- Travel dates.
+- Selected activities.
+
+Examples:
+
+If transportation changes from bus to flight, update transportation costs and the minimum trip budget.
+
+If travellers increase from 2 to 4, recalculate passenger-based expenses.
+
+If trip duration increases from 3 days to 7 days, recalculate accommodation, food, local transport, and activities.
+
+If the destination changes, recalculate all destination-dependent expenses.
+
+Never retain stale expense values from previous calculations.
+
+Use a centralized calculation engine with separate functions for each expense category.
+
+Clearly distinguish:
+
+- Fixed costs.
+- Per-person costs.
+- Per-day costs.
+- Per-night costs.
+
+Avoid double-counting any expense.
+
+# 8. SMART BUDGET DISPLAY
+
+After generating the itinerary, display:
+
+- Minimum estimated budget.
+- Recommended comfortable budget.
+- User's available budget.
+- Total estimated expenses.
+- Cost per traveller.
+- Remaining budget.
+
+Divide expenses into:
+
+1. Intercity transportation.
+2. Local transportation.
+3. Accommodation.
+4. Food.
+5. Activities and sightseeing.
+6. Shopping.
+7. Miscellaneous.
+
+Include an interactive expense breakdown chart.
+
+Update calculations dynamically.
+
+If the budget is insufficient, show a clear warning.
+
+If the user has additional budget, suggest reasonable improvements without forcing unnecessary spending.
+
+# 9. AI-POWERED ITINERARY GENERATOR
+
+Generate a personalized itinerary based on the user's actual inputs and the calculated budget.
+
+Include:
+
+- Destination overview.
+- Total trip duration.
+- Day-wise travel schedule.
+- Morning activities.
+- Afternoon activities.
+- Evening activities.
+- Famous attractions.
+- Hidden gems.
+- Local food recommendations.
+- Restaurant suggestions.
+- Accommodation recommendations.
+- Transportation suggestions.
+- Estimated activity expenses.
+- Travel tips.
+
+Allow users to regenerate or modify the itinerary.
+
+The AI must use the destination-specific pricing data and calculated budget.
+
+Do not allow the AI to invent arbitrary expense amounts.
+
+If an AI API is unavailable, provide a clearly labelled demo mode.
+
+Never pretend that demo data is live AI-generated information.
+
+# 10. MAXIMUM DESTINATION COVERAGE
+
+Make the itinerary as productive as realistically possible.
+
+The current problem to avoid is generating only two or three attractions for a multi-day trip.
+
+Identify and include as many worthwhile attractions as possible.
+
+Consider:
+
+- Famous tourist attractions.
+- Historical landmarks.
+- Museums.
+- Religious sites.
+- Natural attractions.
+- Shopping markets.
+- Local experiences.
+- Hidden gems.
+- Cultural activities.
+- Popular food destinations.
+
+## Geographical grouping
+
+Group nearby attractions on the same day.
+
+Avoid unnecessary travelling across the destination.
+
+## Daily schedule
+
+Each day should contain:
+
+- Morning activities.
+- Afternoon activities.
+- Evening activities.
+- Attraction names.
+- Suggested visiting times.
+- Approximate visit durations.
+- Travel time between attractions.
+- Meal breaks.
+- Reasonable rest periods.
+
+## Attraction prioritization
+
+Categorize attractions into:
+
+- Must Visit.
+- Popular Attractions.
+- Hidden Gems.
+- Optional Experiences.
+
+Maximize meaningful sightseeing, not simply the number of places.
+
+Do not overcrowd the itinerary.
+
+Consider actual opening hours, travel time, local traffic, seasonal closures, and realistic visiting durations.
+
+## Travel time rule
+
+Travel time should be considered when arranging activities.
+
+However, do not automatically deduct travel days from the user's available sightseeing days.
+
+If a user selects four days, plan sightseeing across all four days.
+
+Include activities on arrival and departure days whenever realistically possible.
+
+Travel time should help optimize the schedule, not automatically reduce the user's trip duration.
+
+# 11. TRAVEL ITINERARY POSTER GENERATOR
+
+Add a feature called:
+
+"CREATE MY TRAVEL POSTER"
+
+Also provide a "PRINT MY TRIP" option.
+
+After generating an itinerary, allow users to create an attractive printable travel poster.
+
+## Poster content
+
+Include:
+
+- Trip title.
+- Destination.
+- Starting location.
+- Travel dates.
+- Number of travellers.
+- Total duration.
+- Day 1, Day 2, Day 3, etc.
+- Places to visit each day.
+- Actual photographs of recommended attractions.
+- Suggested visiting times.
+- Important travel tips.
+- TripMate branding.
+
+## Poster design
+
+Use:
+
+- Deep navy blue.
+- White.
+- Sky blue.
+- Soft golden beige.
+- Premium destination photographs.
+- Elegant typography.
+- Attractive day-wise sections.
+- Rounded cards.
+- Clean spacing.
+
+Use genuine photographs representing the recommended attractions.
+
+Do not use unrelated generic travel images.
+
+## Export options
+
+Implement:
+
+1. Download as PDF.
+2. Download as PNG image.
+3. Print Poster.
+
+The PDF must be printable in high quality.
+
+The image should be suitable for saving on mobile phones.
+
+The print option should open the browser print interface.
+
+Automatically adjust poster layout based on the trip duration.
+
+Do not cut off images, attraction names, or important information.
+
+# 12. EXPLORE DESTINATIONS
+
+Create an attractive destination discovery section featuring popular Indian and international destinations.
+
+Each destination should include:
+
+- High-quality photograph.
+- Destination name.
+- State or country.
+- Short description.
+- Famous attractions.
+- Best time to visit.
+- Indicative minimum budget.
+- Explore button.
+
+When a user selects a destination, automatically populate the travel planning form.
+
+# 13. WEATHER INFORMATION
+
+Integrate a suitable weather API where available.
+
+Display:
+
+- Current weather.
+- Expected temperature.
+- Weather conditions.
+- Rain probability.
+- Travel and packing suggestions.
+
+If weather information is unavailable, show an informative message instead of fabricated live data.
+
+Clearly distinguish live weather from sample information.
+
+# 14. MY TRIPS DASHBOARD
+
+Create a professional user dashboard.
+
+Include:
+
+- Upcoming trips.
+- Previously generated trips.
+- Saved itineraries.
+- Favourite destinations.
+- Trip details.
+- Edit trip option.
+- Delete trip option.
+- Download or print itinerary.
+
+Guest users should be able to save plans temporarily using browser storage.
+
+Registered users should be able to access saved trips after logging in.
+
+# 15. MAP AND LOCATION EXPERIENCE
+
+Where a suitable free mapping service is available, display destination locations and recommended attractions on an interactive map.
+
+Allow users to understand the geographical locations of recommended attractions.
+
+Display accurate location markers.
+
+Do not display fabricated routes or travel times.
+
+Use real geographical coordinates for locations.
+
+# 16. TECHNICAL REQUIREMENTS
+
+Use an implementation compatible with the selected website-building platform.
+
+Preferred technologies:
+
+- React for frontend.
+- Tailwind CSS for styling.
+- Supabase or another suitable free-tier backend.
+- Secure server-side API integrations.
+- Browser storage for guest persistence.
+- A suitable chart library.
+- OpenStreetMap ecosystem for geocoding and mapping where appropriate.
+
+Requirements:
+
+- Reusable components.
+- Clean and maintainable structure.
+- Responsive desktop and mobile layouts.
+- Fast loading.
+- Proper error handling.
+- Form validation.
+- Functional navigation.
+- Accessible controls.
+- Loading indicators.
+- Success and error notifications.
+
+Prioritize free-tier services and avoid paid dependencies wherever possible.
+
+Do not expose secret API keys in frontend code.
+
+The basic website must remain usable without requiring a paid external subscription.
+
+If external APIs require configuration, explain the required setup.
+
+# 17. USER EXPERIENCE
+
+The complete user journey should be:
+
+1. User opens TripMate.
+2. User explores destinations.
+3. User selects Plan a Trip.
+4. User enters starting location and destination using autocomplete.
+5. User enters travel dates, travellers, budget, transport, and preferences.
+6. TripMate calculates a realistic minimum budget.
+7. TripMate validates the user's available budget.
+8. If the budget is sufficient, TripMate generates a personalized itinerary.
+9. TripMate calculates destination-specific expenses.
+10. TripMate organizes maximum realistic sightseeing coverage.
+11. User reviews the budget breakdown.
+12. User creates and downloads the travel poster.
+13. User saves or prints the itinerary.
+14. User can revisit saved trips through My Trips.
+
+Make the experience smooth, intuitive, and consistent.
+
+# 18. FINAL QUALITY CHECK
+
+Before completing the project, test all of the following:
+
+### Budget testing
+
+- Different destinations produce different expense estimates.
+- Starting location affects transportation costs.
+- Different travel modes produce different transportation costs.
+- Bus, train, flight, and private car use separate calculation logic.
+- Car estimates include fuel, mileage, tolls, parking, and applicable driver expenses.
+- Own-car and hired-car calculations are distinguished.
+- Return transportation is included.
+- Local transportation is calculated separately.
+- Number of travellers changes applicable expenses.
+- Number of days changes applicable expenses.
+- Accommodation nights are calculated correctly.
+- Budget preferences affect recommendations.
+- User budgets below the minimum are rejected.
+- User budgets equal to or above the minimum are accepted.
+- Changing trip preferences triggers recalculation.
+- No expenses are counted twice.
+- Estimates are not artificially low or unnecessarily expensive.
+
+### Itinerary testing
+
+- Multiple attractions are included.
+- Nearby attractions are grouped geographically.
+- Every available sightseeing day is used productively.
+- Visiting durations and opening hours are considered.
+- Travel time is included in scheduling.
+- The itinerary does not become overcrowded.
+
+### Other feature testing
+
+- Location autocomplete works.
+- Destination selection populates the form.
+- Poster generation works.
+- PDF download works.
+- PNG download works.
+- Printing works.
+- Authentication works if configured.
+- Saving and deleting trips work.
+- Mobile responsiveness works.
+- Weather information is not fabricated.
+- No broken buttons or placeholder links remain.
+
+Do not mark any feature complete if it is only a visual placeholder.
+
+# FINAL INSTRUCTION
+
+Build TripMate as a polished, professional, fully functional AI-powered travel planning platform.
+
+The most important priorities are:
+
+1. Accurate and realistic minimum budget estimation.
+2. Transportation-specific cost calculations.
+3. Destination-specific local pricing.
+4. Automatic budget recalculation when trip details change.
+5. Maximum realistic sightseeing coverage.
+6. Attractive day-wise travel poster generation.
+7. Smart location autocomplete.
+
+Never use arbitrary fixed prices to make different trips appear similar.
+
+Never generate a trip that is financially unrealistic just to match the user's budget.
+
+Prioritize actual functionality, transparent calculations, professional UI/UX, and a seamless user experience.
+
+Do not stop after generating the homepage.
+
+Implement the complete website, test the major features, and clearly explain any external API configuration still required.
+
+The final result must be impressive enough to demonstrate as a second-year BTech CSE Prompt Engineering project.
